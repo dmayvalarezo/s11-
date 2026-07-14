@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miraculous Ecuador: ¡Aventura Gastronómica!</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Fredoka+One&display=swap" rel="stylesheet">
+    <style>
+        /* VARIABLES DE COLOR */
+        :root {
+            --ladybug-red: #E60026;
+            --ladybug-black: #1A1A1A;
+            --cat-green: #39FF14;
+            --cat-black: #0F0F0F;
+            --ecuador-yellow: #FFCC00;
+            --text-light: #FFFFFF;
+            --bg-light: #F4F4F9;
+        }
+
+        /* ESTILOS GENERALES */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-light);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* MENÚ DE NAVEGACIÓN (HEADER) */
+        header {
+            background-color: var(--ladybug-black);
+            padding: 15px 30px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 4px solid var(--ladybug-red);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.5rem;
+            color: var(--text-light);
+            text-shadow: 2px 2px var(--ladybug-red);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--cat-green);
+            text-shadow: 2px 2px #000;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--cat-green);
+        }
+
+        /* HERO SECTION (PORTADA MASHUP) */
+        .hero {
+            background: linear-gradient(135deg, var(--ladybug-red) 50%, var(--cat-black) 50%);
+            padding: 100px 20px;
+            text-align: center;
+            color: var(--text-light);
+            position: relative;
+        }
+
+        /* Patrón de mariquita en el lado izquierdo de la portada */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 50%; height: 100%;
+            background-image: radial-gradient(#000 20%, transparent 20%);
+            background-size: 40px 40px;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 0px #000;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid var(--cat-green);
+        }
+
+        /* SECCIONES DE CONTENIDO */
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: var(--ladybug-black);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 5px;
+            background-color: var(--ladybug-red);
+            margin: 10px auto 0;
+            border-radius: 5px;
+        }
+
+        /* CARDS DE PLATOS TÍPICOS */
+        .dishes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .dish-card {
+            background-color: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .dish-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Bordes temáticos interactivos */
+        .dish-card.ladybug:hover {
+            border-color: var(--ladybug-red);
+        }
+
+        .dish-card.chatnoir:hover {
+            border-color: var(--cat-green);
+        }
+
+        .dish-illustration {
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 5rem;
+            position: relative;
+        }
+
+        .ladybug .dish-illustration {
+            background: radial-gradient(circle, var(--ladybug-red) 60%, #900 100%);
+        }
+
+        .chatnoir .dish-illustration {
+            background: radial-gradient(circle, #222 60%, var(--cat-black) 100%);
+        }
+
+        /* Distintivos (Badges) */
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: white;
+        }
+        .badge.lb { background-color: var(--ladybug-black); border: 1px solid var(--ladybug-red); }
+        .badge.cn { background-color: var(--cat-green); color: black; }
+
+        .dish-info {
+            padding: 25px;
+        }
+
+        .dish-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #111;
+        }
+
+        .dish-info p {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .verdict {
+            font-style: italic;
+            font-weight: bold;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .ladybug .verdict { color: var(--ladybug-red); }
+        .chatnoir .verdict { color: #00aa00; }
+
+        /* SECCIÓN DE COMBATE (LORE) */
+        .combat-section {
+            background-color: var(--cat-black);
+            color: white;
+            padding: 60px 20px;
+            border-radius: 20px;
+            margin-top: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border: 3px dashed var(--cat-green);
+        }
+
+        .combat-content {
+            max-width: 800px;
+        }
+
+        .combat-content h2 {
+            font-family: 'Fredoka One', cursive;
+            color: var(--cat-green);
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .combat-content p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* BOTONES / ENLACES */
+        .btn {
+            display: inline-block;
+            background-color: var(--ladybug-red);
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            transition: background 0.3s, transform 0.2s;
+            box-shadow: 0 4px 10px rgba(230, 0, 38, 0.4);
+        }
+
+        .btn:hover {
+            background-color: #b3001b;
+            transform: scale(1.05);
+        }
+
+        /* PIE DE PÁGINA (FOOTER) */
+        footer {
+            background-color: var(--ladybug-black);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 80px;
+            border-top: 4px solid var(--cat-green);
+        }
+
+        footer p {
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a {
+            color: var(--cat-green);
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+        }
+
+        .footer-links a:hover {
+            color: var(--text-light);
+            text-decoration: underline;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.3rem; }
+            header { flex-direction: column; gap: 15px; }
+            nav a { margin: 0 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ENCABEZADO / NAVEGACIÓN -->
+    <header>
+        <a href="#" class="logo">Miraculous<span>Ecuador</span></a>
+        <nav>
+            <a href="#menu">El Menú</a>
+            <a href="#mision">Misión Akuma</a>
+            <a href="#contacto">Contacto Héroe</a>
+        </nav>
+    </header>
+
+    <!-- PORTADA HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>¡Ecuador es Espectacular!</h1>
+            <p>
+                París está a salvo por hoy, ¡así que Ladybug y Cat Noir han viajado a la mitad del mundo! 
+                Acompáñalos a descubrir los platos típicos ecuatorianos más poderosos. ¡Una aventura con mucho sabor, 
+                garras de apetito y amuletos de buena sazón!
+            </p>
+            <a href="#menu" class="btn">¡Ver el Menú de Héroes!</a>
+        </div>
+    </section>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="container">
+        
+        <!-- SECCIÓN DE PLATOS -->
+        <section id="menu">
+            <h2 class="section-title">Platos Típicos Seleccionados</h2>
+            
+            <div class="dishes-grid">
+                
+                <!-- PLATO 1: ENCEBOLLADO (Recomendación de Cat Noir) -->
+                <div class="dish-card chatnoir">
+                    <div class="dish-illustration">
+                        🐟
+                        <span class="badge cn">Favorito de Cat Noir</span>
+                    </div>
+                    <div class="dish-info">
+                        <h3>El Encebollado (La Costa)</h3>
+                        <p>
+                            Una obra maestra líquida de albacora, yuca, abundante cebolla colorada, cilantro y un toque de limón. 
+                            Servido caliente, es el "Amuleto de la Suerte" perfecto para recuperar energías tras una batalla pesada.
+                        </p>
+                        <p class="verdict">🐾 Cat Noir dice: "¡Como buen felino, amo el pescado! Este caldo revive a cualquiera. ¡Sencillamente garra-tástico!"</p>
+                    </div>
+                </div>
+
+                <!-- PLATO 2: LOCRO DE PAPA (Recomendación de Ladybug) -->
+                <div class="dish-card ladybug">
+                    <div class="dish-illustration">
+                        🥔
+                        <span class="badge lb">Elección de Ladybug</span>
+                    </div>
+                    <div class="dish-info">
+                        <h3>Locro de Papa (La Sierra)</h3>
+                        <p>
+                            Una sopa cremosa y reconfortante a base de papas, queso y leche, servida con aguacate fresco y un toque de salsa de ají. 
+                            Su textura es tan suave que te hará sentir tan seguro como bajo un escudo mágico.
+                        </p>
+                        <p class="verdict">🐞 Ladybug dice: "Es un plato cálido, hogareño y lleno de tradición. ¡Ideal para recuperar el calor después de visitar el Chimborazo!"</p>
+                    </div>
+                </div>
+
+                <!-- PLATO 3: EL MAITO DE PESCADO (Misión Amazónica) -->
+                <div class="dish-card chatnoir">
+                    <div class="dish-illustration">
+                        🍃
+                        <span class="badge cn">Secreto de la Selva</span>
+                    </div>
+                    <div class="dish-info">
+                        <h3>Maito de Pescado (El Oriente)</h3>
+                        <p>
+                            Filete de pescado fresco del río envuelto celosamente en hojas de bijao y asado directamente al carbón. 
+                            Viene acompañado de yuca cocida y plátano verde. ¡Un empaque natural digno de un Miraculous!
+                        </p>
+                        <p class="verdict">🐾 Cat Noir dice: "¡Me encanta el misterio de abrir la hojita y encontrar ese delicioso pescado humeante!"</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE COMBATE CONTRA EL AKUMA -->
+        <section id="mision" class="combat-section">
+            <div class="combat-content">
+                <h2>¡Alerta de Akuma: "El Monstruo del Hambre"!</h2>
+                <p>
+                    Hawk Moth ha liberado un akuma gigante que provoca un apetito insaciable en todo el Ecuador. 
+                    Por suerte, nuestro "Amuleto Encantado" ha revelado que la combinación perfecta de Encebollado, 
+                    Locro y un buen ají de piedra puede neutralizar cualquier rastro de mal humor y derrotar al hambre de inmediato.
+                </p>
+                <p><strong>¿Estás listo para unirte a la mesa y salvar el día?</strong></p>
+                <a href="https://ecuador.travel" target="_blank" class="btn">Explorar más de Ecuador</a>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer id="contacto">
+        <p>© 2026 Miraculous Ecuador - Una Fan Page hecha con mucho sabor ecuatoriano 🇪🇨</p>
+        <p>Ladybug y Cat Noir son personajes propiedad de Zagtoon y Method Animation.</p>
+        <div class="footer-links">
+            <a href="https://github.com" target="_blank">Mi GitHub</a> | 
+            <a href="https://www.youtube.com/c/MiraculousLadybug" target="_blank">Canal de Miraculous</a>
+        </div>
+    </footer>
+
+</body>
+</html>
